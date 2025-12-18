@@ -1,0 +1,254 @@
+﻿/* ======================
+   GLOBAL
+====================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f9fafb;
+}
+
+/* ======================
+   NAVBAR
+====================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: #8fb1e8;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* SPACE BELOW NAVBAR */
+.navbar-spacer {
+  height: 90px;
+}
+
+/* LOGO */
+.navbar-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0d47a1;
+  cursor: pointer;
+}
+
+.navbar-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ======================
+   NAVBAR MENU
+====================== */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* NAV LINKS */
+.navbar-link {
+  position: relative;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0d47a1;
+  cursor: pointer;
+}
+
+/* UNDERLINE ANIMATION */
+.underline {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #0d47a1;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+/* ======================
+   CTA BUTTON
+====================== */
+.navbar-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.navbar-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.navbar-btn.clicked {
+  transform: scale(0.95);
+}
+
+/* ARROW */
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.arrow-move {
+  transform: translateX(6px);
+}
+
+/* ======================
+   SIDEBAR (optional future)
+====================== */
+.menu-btn {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 900;
+}
+
+.menu-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.sidebar {
+  position: fixed;
+  top: 90px;
+  left: -260px;
+  width: 260px;
+  height: calc(100vh - 90px);
+  background-color: #f1f5f9;
+  transition: left 0.3s ease;
+  z-index: 800;
+  padding-top: 20px;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px 20px;
+}
+
+.sidebar-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.sidebar-buttons button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.sidebar-buttons button:hover {
+  background-color: #1d4ed8;
+  transform: translateX(6px);
+}
+
+/* ======================
+   PAGE CONTAINERS
+====================== */
+.page-container {
+  padding: 40px;
+}
+
+.main-dashboard {
+  text-align: center;
+  margin-top: 80px;
+}
+
+/* ======================
+   DASHBOARD GRID
+====================== */
+.dashboard-icons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 80vw;
+  height: 60vh;
+  margin: 60px auto 0 auto;
+}
+
+.dashboard-icons div {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 32px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-icons div span {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.dashboard-icons div:hover {
+  transform: scale(1.05);
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 900px) {
+  .navbar-menu {
+    gap: 16px;
+  }
+
+  .navbar-title {
+    font-size: 22px;
+  }
+
+  .navbar-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
